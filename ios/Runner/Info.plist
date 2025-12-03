@@ -4,6 +4,15 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleURLTypes</key>
+    <key>CFBundleTypeRole</key>
+    <string>Editor</string>
+    <key>CFBundleURLName</key>
+    <string>com.movie.app</string>
+    <key>CFBundleURLSchemes</key>
+    <array>
+        <string>movieapp</string>
+    </array>
 	<key>CFBundleDisplayName</key>
 	<string>Movie</string>
 	<key>CFBundleExecutable</key>

@@ -33,9 +33,10 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
   }
 
   void _shareMovie(MovieEntity movie) {
-    Share.share(
-      'Check out ${movie.title}! moviesapp://movie/${movie.id}',
-      subject: movie.title,
+    SharePlus.instance.share(
+      ShareParams(
+        text: 'Check out ${movie.title}! moviesapp://movie/${movie.id}',
+      ),
     );
   }
 
@@ -137,18 +138,17 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
                     onPressed: () => Navigator.pop(context),
                   ),
                   actions: [
-                    if (movie.id != null)
-                      IconButton(
-                        icon: Icon(
-                          _cubit.isBookmarked
-                              ? Icons.bookmark
-                              : Icons.bookmark_border,
-                          color: _cubit.isBookmarked
-                              ? const Color(0xFFFF8700)
-                              : Colors.white,
-                        ),
-                        onPressed: () {},
+                    IconButton(
+                      icon: Icon(
+                        _cubit.isBookmarked
+                            ? Icons.bookmark
+                            : Icons.bookmark_border,
+                        color: _cubit.isBookmarked
+                            ? const Color(0xFFFF8700)
+                            : Colors.white,
                       ),
+                      onPressed: () {},
+                    ),
                     IconButton(
                       icon: const Icon(Icons.share, color: Colors.white),
                       onPressed: () => _shareMovie(movie),

@@ -13,8 +13,7 @@ import 'core/injection_container.dart' as di;
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load(fileName: ".env");
-  await HiveInitializer.initialize();
-  di.init();
+  await di.init();
   runApp(const MyApp());
 }
 
@@ -35,6 +34,7 @@ class MyApp extends StatelessWidget {
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         ),
+        debugShowCheckedModeBanner: false,
         initialRoute: AppRoutes.dashboard,
         onGenerateRoute: AppRoutes.onGenerateRoute,
       ),

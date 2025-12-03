@@ -6,6 +6,9 @@ class AppRoutes {
   static const String dashboard = '/';
   static const String details = '/details';
 
+    static final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
+
   static Route<dynamic>? onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
       case AppRoutes.dashboard:

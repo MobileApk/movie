@@ -55,31 +55,25 @@ class MovieRepositoryImpl implements MovieRepository {
     }
   }
 
-  // ==================== NOW PLAYING MOVIES ====================
   @override
   Future<List<MovieEntity>> getNowPlayingMovies({int page = 1}) async {
     final isConnected = await networkInfo.isConnected;
     
     if (isConnected) {
       try {
-        // Fetch from API
         final response = await remoteDataSource.getNowPlayingMovies(
           apiKey: ApiConstants.apiKey,
           page: page,
         );
         
-        // Convert response to entities
         final movies = await _mapResponseToEntitiesWithBookmarks(response);
         
-        // Cache the results
         await localDataSource.cacheNowPlayingMovies(movies, page: page);
         
-        // Cache each movie details individually for offline access
         await _cacheMoviesIndividually(movies);
         
         return movies;
       } catch (e) {
-        // Fallback to cache
         final cachedMovies = await localDataSource.getCachedNowPlayingMovies(page: page);
         if (cachedMovies != null && cachedMovies.isNotEmpty) {
           return cachedMovies;
