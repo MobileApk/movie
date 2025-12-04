@@ -5,4 +5,6 @@ class ApiConstants {
   static String apiKey = dotenv.env['TMDB_API_KEY'] ?? '';
   static String imageBaseUrl = dotenv.env['TMDB_IMAGE_BASE_URL'] ?? '';
   static String imageOriginalUrl = dotenv.env['TMDB_IMAGE_ORIGINAL_URL'] ?? '';
+  static String tmdbToken = dotenv.env['TMDB_TOKEN'] ?? '';
+
 }

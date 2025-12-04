@@ -15,22 +15,26 @@ abstract class MoviesApiService {
   @GET(EndpointConstants.trendingMovies)
   Future<Map<String, dynamic>> getTrendingMovies(
     @Query('api_key') String apiKey,
+    @Query('language') String language,
   );
 
   @GET(EndpointConstants.nowPlayingMovies)
   Future<Map<String, dynamic>> getNowPlayingMovies(
     @Query('api_key') String apiKey,
+    @Query('language') String language,
   );
 
   @GET(EndpointConstants.searchMovies)
   Future<Map<String, dynamic>> searchMovies(
     @Query('api_key') String apiKey,
     @Query('query') String query,
+    @Query('language') String language,
   );
 
   @GET(EndpointConstants.movieDetails)
   Future<MovieModel> getMovieDetails(
     @Path('movie_id') int movieId,
     @Query('api_key') String apiKey,
+    @Query('language') String language,
   );
 }

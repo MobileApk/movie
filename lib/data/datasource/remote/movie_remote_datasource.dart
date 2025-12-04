@@ -37,7 +37,7 @@ class MovieRemoteDataSourceImpl implements MovieRemoteDataSource {
     int page = 1,
   }) async {
     try {
-      return await apiService.getTrendingMovies(apiKey);
+      return await apiService.getTrendingMovies(apiKey, 'en-US');
     } on DioException catch (e) {
       throw Exception('Network error: ${e.message}');
     }
@@ -49,7 +49,7 @@ class MovieRemoteDataSourceImpl implements MovieRemoteDataSource {
     int page = 1,
   }) async {
     try {
-      return await apiService.getNowPlayingMovies(apiKey);
+      return await apiService.getNowPlayingMovies(apiKey, 'en-US');
     } on DioException catch (e) {
       throw Exception('Network error: ${e.message}');
     }
@@ -62,7 +62,7 @@ class MovieRemoteDataSourceImpl implements MovieRemoteDataSource {
     int page = 1,
   }) async {
     try {
-      return await apiService.searchMovies(apiKey, query);
+      return await apiService.searchMovies(apiKey, query, 'en-US');
     } on DioException catch (e) {
       throw Exception('Network error: ${e.message}');
     }
@@ -74,7 +74,7 @@ class MovieRemoteDataSourceImpl implements MovieRemoteDataSource {
     required String apiKey,
   }) async {
     try {
-      return await apiService.getMovieDetails(movieId, apiKey);
+      return await apiService.getMovieDetails(movieId, apiKey, 'en-US');
     } on DioException catch (e) {
       throw Exception('Network error: ${e.message}');
     }
